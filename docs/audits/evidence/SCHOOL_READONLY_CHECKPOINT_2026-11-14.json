@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-14",
+  "status": "PARTIAL",
+  "head": "ed28102d7084899856de0371dc2c93a3d602d518",
+  "publishedReadOnly": {
+    "expected": "ed28102d7084899856de0371dc2c93a3d602d518",
+    "views": [
+      {
+        "width": 390,
+        "paths": 2,
+        "availableStudents": 20,
+        "status": "PASS_READ_ONLY"
+      },
+      {
+        "width": 1440,
+        "paths": 2,
+        "availableStudents": 20,
+        "status": "PASS_READ_ONLY"
+      }
+    ],
+    "reads": 52,
+    "blockedWrites": 0,
+    "blockedProvider": 0,
+    "errors": [],
+    "failedReads": [],
+    "state": "PASS"
+  },
+  "ci": {
+    "595": {
+      "pass": 26,
+      "skipping": 6
+    },
+    "596": {
+      "pass": 23,
+      "skipping": 6
+    }
+  },
+  "dr": {
+    "status": "FAIL",
+    "run": 43571852609,
+    "issue": 235,
+    "step": "Resolve fresh MongoDB backup staged by Render",
+    "error": "404: dr-staging/mongodb/current/ready.json does not exist",
+    "restoreReadinessCertified": false
+  },
+  "retainedFailure": {
+    "test": "Exact label locator did not match full accessible combobox name",
+    "productChange": false
+  },
+  "limits": [
+    "No intervention assignment or student task execution tested",
+    "No new cross-school live RBAC proof",
+    "No24-tablet or full bandwidth certification",
+    "No new provider or domain writes"
+  ]
+}
