@@ -238,7 +238,7 @@ export const CourseLanding: React.FC<CourseLandingProps> = ({ course }) => {
                     >
                         <Star size={48} className="mx-auto text-amber-400 mb-4" />
                         <h3 className="text-xl font-bold mb-2">تقييمات الطلاب</h3>
-                        <p className="text-gray-500">هذه الدورة حصلت على تقييم {course.rating} من قبل طلابنا المتميزين.</p>
+                        <p className="text-gray-500">هذه الدورة حصلت على تقييم {displayRating} من قبل طلابنا المتميزين.</p>
                     </motion.div>
                 );
             default:
