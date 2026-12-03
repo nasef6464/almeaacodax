@@ -70,7 +70,7 @@ const VideoQuestionOverlay: React.FC<VideoQuestionOverlayProps> = ({ question, b
           <img
             src={bankQuestion?.imageUrl || inlineQuestion.imageUrl}
             alt="صورة السؤال"
-            className="mb-3 max-h-56 w-full rounded-xl border border-slate-200 bg-slate-50 p-1 object-contain"
+            className="mb-3 max-h-[min(220px,32dvh)] w-full rounded-xl border border-slate-200 bg-slate-50 p-1 object-contain"
           />
         ) : null}
         <div

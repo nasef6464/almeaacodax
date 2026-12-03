@@ -398,7 +398,7 @@ export const SimulatedTestExperience: React.FC<SimulatedTestExperienceProps> = (
                         
                         {question.image ? (
                             <div className={`mb-8 rounded-2xl border p-3 ${isNightMode ? 'border-slate-700 bg-black' : 'border-gray-200 bg-gray-50'}`}>
-                                <img src={question.image} alt="صورة السؤال" className="mx-auto max-h-[320px] w-full object-contain" referrerPolicy="no-referrer" />
+                                <img src={question.image} alt="صورة السؤال" className="mx-auto max-h-[min(320px,36dvh)] w-full object-contain" referrerPolicy="no-referrer" />
                             </div>
                         ) : null}
 

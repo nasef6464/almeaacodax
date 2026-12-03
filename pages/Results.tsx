@@ -1570,7 +1570,7 @@ const ReviewSolutions = ({
                   <img
                     src={q.imageUrl}
                     alt="صورة السؤال"
-                    className="mx-auto max-h-[300px] sm:max-h-[360px] w-full object-contain rounded-lg"
+                    className="mx-auto max-h-[min(320px,36dvh)] w-full object-contain rounded-lg"
                     referrerPolicy="no-referrer"
                     onClick={() => setZoomedImageUrl(q.imageUrl || null)}
                   />

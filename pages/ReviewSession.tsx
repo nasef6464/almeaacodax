@@ -249,7 +249,7 @@ export const ReviewSession: React.FC = () => {
             src={current.question.imageUrl}
             alt={current.question.imageAlt || "صورة السؤال"}
             loading="lazy"
-            className="my-3 mx-auto max-h-[340px] w-full rounded-2xl object-contain border border-slate-100"
+            className="my-3 mx-auto max-h-[min(320px,36dvh)] w-full rounded-2xl object-contain border border-slate-100"
           />
         ) : null}
 

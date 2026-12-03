@@ -1677,7 +1677,7 @@ export const QuizPage: React.FC = () => {
                   </div>
 
                   {/* Question Content */}
-                  <div className="p-4 sm:p-7 space-y-6">
+                  <div className="p-3 sm:p-5 space-y-3 sm:space-y-4">
                     {/* Dedicated Reading Passage Pane (استيعاب المقروء) */}
                     {passageText && (
                       <div className={`rounded-2xl border p-4 sm:p-5 shadow-xs ${
@@ -1769,7 +1769,7 @@ export const QuizPage: React.FC = () => {
                           <img
                             src={currentQuestion.imageUrl}
                             alt="صورة السؤال"
-                            className="mx-auto max-h-[320px] sm:max-h-[380px] w-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+                            className="mx-auto max-h-[min(320px,36dvh)] w-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
                             referrerPolicy="no-referrer"
                           />
                         </button>
@@ -2276,7 +2276,7 @@ export const QuizPage: React.FC = () => {
                                 <img
                                   src={question.imageUrl}
                                   alt="صورة السؤال"
-                                  className="mx-auto max-h-64 w-full object-contain"
+                                  className="mx-auto max-h-[min(260px,32dvh)] w-full object-contain"
                                   referrerPolicy="no-referrer"
                                 />
                               </button>
