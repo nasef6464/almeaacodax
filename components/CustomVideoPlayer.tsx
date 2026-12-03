@@ -221,10 +221,8 @@ const PlyrYouTubePlayer: React.FC<PlyrYouTubePlayerProps> = ({ videoId, title, i
         data-plyr-embed-id={videoId}
         aria-label={title || 'مشغل فيديو منصة المئة'}
       />
-      <div className="absolute left-0 right-0 top-0 z-[15] h-24 cursor-default bg-gradient-to-b from-black via-black/90 to-transparent" />
-      <div className="absolute bottom-12 right-0 z-[15] h-16 w-40 cursor-default bg-gradient-to-l from-black via-black/85 to-transparent" />
       {title ? (
-        <div className="pointer-events-none absolute left-4 right-4 top-4 z-20 max-w-fit rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-2 text-right text-xs sm:text-sm font-bold text-white shadow-xl backdrop-blur-md" dir="rtl">
+        <div className="pointer-events-none absolute left-4 right-4 top-4 z-20 max-w-fit rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-2 text-right text-xs sm:text-sm font-bold text-white opacity-0 shadow-xl backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100" dir="rtl">
           {title}
         </div>
       ) : null}
@@ -241,6 +239,7 @@ const PlyrYouTubePlayer: React.FC<PlyrYouTubePlayerProps> = ({ videoId, title, i
           __html: `
             .plyr,
             .plyr__video-wrapper {
+              width: 100%;
               height: 100%;
               border-radius: 1.5rem;
             }
@@ -628,7 +627,7 @@ export const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({ url, title
       )}
 
       {title ? (
-        <div className="pointer-events-none absolute left-4 right-4 top-4 z-20 max-w-fit rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-2 text-right text-xs sm:text-sm font-bold text-white shadow-xl backdrop-blur-md" dir="rtl">
+        <div className="pointer-events-none absolute left-4 right-4 top-4 z-20 max-w-fit rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-2 text-right text-xs sm:text-sm font-bold text-white opacity-0 shadow-xl backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100" dir="rtl">
           {title}
         </div>
       ) : null}

@@ -30,7 +30,10 @@ import {
   Download,
   Eye,
   Send,
+  Star,
+  Users,
 } from 'lucide-react';
+import { getCourseAudienceCount, getCourseRating } from '../utils/courseStats';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { useStore } from '../store/useStore';
@@ -446,6 +449,9 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ course, onBack, init
           ? 'يمكنك فتح الملف أو تحميله للمراجعة، وسيظل مرتبطًا بنفس الدرس داخل الدورة.'
           : 'هذا المحتوى مرتبط بمسار تعلمك الحالي وسيظهر هنا عند توفره.';
 
+  const audienceCount = getCourseAudienceCount(course);
+  const displayRating = getCourseRating(course);
+
   return (
     <div className={`min-h-screen flex flex-col ${isDarkMode ? 'dark bg-[#0f172a] text-slate-100' : 'bg-slate-50 text-slate-900'} transition-colors duration-300`} dir="rtl">
       <header className={`h-16 flex items-center justify-between px-3 sm:px-4 md:px-6 border-b ${isDarkMode ? 'border-slate-800 bg-[#1e293b]' : 'border-slate-200 bg-white'} sticky top-0 z-50 shadow-xs transition-colors`}>
@@ -497,7 +503,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ course, onBack, init
         </div>
       </header>
 
-      <div className="flex-1 flex overflow-hidden relative">
+      <div className="flex-1 flex overflow-hidden relative min-h-[calc(100vh-4rem)]">
         {/* Mobile Backdrop for Sidebar */}
         {isSidebarOpen && (
           <div
@@ -507,7 +513,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ course, onBack, init
         )}
 
         <main className={`flex-1 overflow-y-auto transition-all duration-300 ${isSidebarOpen ? 'lg:mr-80' : 'mr-0'}`}>
-          <div className="max-w-5xl mx-auto p-4 sm:p-6 md:p-8">
+          <div className="max-w-5xl mx-auto p-3 sm:p-5 md:p-6">
             {activeLesson ? (
               <motion.div
                 key={activeLesson.id}
@@ -516,7 +522,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ course, onBack, init
                 transition={{ duration: 0.5 }}
                 className="space-y-6"
               >
-                <div className={`aspect-video rounded-3xl overflow-hidden shadow-2xl relative group border ${isDarkMode ? 'bg-black border-slate-800 shadow-black/50' : 'bg-gray-900 border-slate-200 shadow-indigo-950/10'}`}>
+                <div className={`w-full max-w-[min(100%,max(320px,calc((100dvh-13rem)*16/9)))] mx-auto aspect-video rounded-3xl overflow-hidden shadow-2xl relative group border ${isDarkMode ? 'bg-black border-slate-800 shadow-black/50' : 'bg-gray-900 border-slate-200 shadow-indigo-950/10'}`}>
                   {['zoom','google_meet','teams','live_youtube'].includes(activeLesson.type) ? (
                     <LiveLessonPanel courseId={course.id} lessonId={activeLesson.id}/>
                   ) : activeLesson.type === 'video' ? (
@@ -873,6 +879,22 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ course, onBack, init
                   isDarkMode ? 'bg-indigo-500/20 text-indigo-300' : 'bg-indigo-50 text-indigo-700'
                 }`}>{progress}%</span>
               </div>
+              {(audienceCount > 0 || displayRating > 0) && (
+                <div className={`flex items-center gap-3 mb-3 text-xs font-bold ${isDarkMode ? 'text-slate-300' : 'text-slate-600'}`}>
+                  {displayRating > 0 && (
+                    <span className="inline-flex items-center gap-1">
+                      <Star size={14} className="text-amber-400 fill-amber-400" />
+                      {displayRating}
+                    </span>
+                  )}
+                  {audienceCount > 0 && (
+                    <span className="inline-flex items-center gap-1">
+                      <Users size={14} className="text-indigo-500" />
+                      +{audienceCount} طالب
+                    </span>
+                  )}
+                </div>
+              )}
               <div className="space-y-1.5">
                 <div className={`h-2 rounded-full overflow-hidden ${isDarkMode ? 'bg-slate-800' : 'bg-slate-100'}`}>
                   <div className="h-full bg-gradient-to-l from-indigo-500 to-indigo-600 transition-all duration-700 rounded-full" style={{ width: `${progress}%` }} />
