@@ -101,7 +101,7 @@ const Favorites: React.FC = () => {
       <Card className="overflow-hidden border border-gray-200 shadow-sm">
         <div className="bg-white p-3 sm:p-5">
           {!imageQuestion ? <div className="question-html mb-3 text-center text-base sm:text-lg font-black leading-loose text-gray-800" dangerouslySetInnerHTML={{__html:normalizeQuestionHtml(currentQuestion.text)}}/> : null}
-          {currentQuestion.imageUrl ? <img src={currentQuestion.imageUrl} alt={currentQuestion.imageAlt || 'صورة السؤال'} loading="lazy" className="mx-auto max-h-[340px] max-w-full rounded-xl object-contain"/> : null}
+          {currentQuestion.imageUrl ? <img src={currentQuestion.imageUrl} alt={currentQuestion.imageAlt || 'صورة السؤال'} loading="lazy" className="mx-auto max-h-[min(320px,36dvh)] max-w-full rounded-xl object-contain"/> : null}
         </div>
         <div className={`grid ${imageQuestion ? 'grid-cols-4' : 'grid-cols-2'} gap-2 bg-gray-50 p-3`}>{(currentQuestion.options||[]).map((option,idx)=>{const correct=showAnswer&&idx===currentQuestion.correctOptionIndex;return <div key={idx} className={`rounded-xl border px-2 py-2 text-center ${imageQuestion?'text-lg font-black':'text-sm font-bold'} ${correct?'border-emerald-400 bg-emerald-50 text-emerald-700':'border-gray-200 bg-white text-gray-700'}`}>{getLearnerOptionLabel(currentQuestion,option,idx)} {correct?<CheckCircle2 size={15} className="mr-1 inline"/>:null}</div>;})}</div>
         <div className="flex flex-wrap gap-2 border-t bg-white p-4">

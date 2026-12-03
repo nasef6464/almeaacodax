@@ -1414,7 +1414,7 @@ const Quiz: React.FC = () => {
                 <img
                   src={questions[currentQuestion].imageUrl}
                   alt="صورة السؤال"
-                  className="mx-auto max-h-[300px] sm:max-h-[360px] w-full object-contain"
+                  className="mx-auto max-h-[min(320px,36dvh)] w-full object-contain"
                   referrerPolicy="no-referrer"
                 />
               </button>
